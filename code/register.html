@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - All Girls Campus Event Management System</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* --- Page-specific register styling --- */
+      fieldset {
+        border: 1px solid #f65978;
+        border-radius: 8px;
+        padding: 10px 15px;
+        margin-bottom: 15px;
+      }
+
+      legend {
+        color: #f65978;
+        font-weight: bold;
+      }
+
+      label {
+        margin-right: 10px;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="number"],
+      input[type="password"] {
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        margin-bottom: 15px;
+      }
+
+      input[type="radio"],
+      input[type="checkbox"] {
+        margin-right: 6px;
+      }
+
+      form p {
+        font-weight: bold;
+        margin-bottom: 6px;
+        color: #333;
+      }
+
+      button {
+        background-color: pink;
+        border: 2px solid #f65978;
+        color: #000;
+        font-weight: bold;
+        font-size: large;
+        padding: 12px 14px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.3s;
+        width: 100%;
+        margin: 0 auto;
+        display: block;
+        justify-content: center;
+      }
+
+      button:hover {
+        background-color: #f65978;
+        color: #fff;
+        border: 2px solid pink;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>St. Roselle Academy</h1>
+        <h1>Event Portal</h1>
+        <p>Plan, join, and thrive in a vibrant event community!</p>
+      </div>
+      <div id="Clogo"></div>
+    </header>
+
+    <div class="divider"></div>
+
+    <nav class="homePage">
+      <div class="hamburger" id="hamburger">&#9776;</div>
+      <div class="nav-links" id="nav-links">
+        <ul>
+          <li><a href="index.php">Home</a></li>
+          <li>
+            <a
+              href="register.html"
+              class="active"
+              style="background-color: #f65978; color: #fff"
+              >Register</a
+            >
+          </li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="profile.php">Profile</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main>
+      <div class="register-container">
+        <h2>Registration</h2>
+        <form action="register.php" method="POST">
+          <fieldset>
+            <legend>Category</legend>
+            <input type="radio" name="category" value="staff" id="staff" />
+            <label for="staff">Staff</label>
+
+            <input type="radio" name="category" value="student" id="student" />
+            <label for="student">Student</label>
+
+            <input type="radio" name="category" value="public" id="public" />
+            <label for="public">Public</label>
+          </fieldset>
+
+          <p>Full Name</p>
+          <input type="text" name="name" placeholder="Jane Doe" required />
+
+          <p>Email</p>
+          <input
+            type="email"
+            name="email"
+            placeholder="you@example.edu"
+            required
+          />
+
+          <p>Phone Number</p>
+          <input
+            type="number"
+            name="phone"
+            placeholder="+60 12 345 6789"
+            required
+          />
+
+          <p>Organization</p>
+          <input
+            type="text"
+            name="organization"
+            placeholder="Your University/Company/Institution"
+            required
+          />
+
+          <p>Password</p>
+          <input
+            type="password"
+            name="password"
+            placeholder="Choose a 8-digit password"
+            required
+          />
+
+          <fieldset>
+            <legend>Recommend event about:</legend>
+            <div>
+              <input
+                type="checkbox"
+                name="event[]"
+                value="workshop"
+                id="workshop"
+              /><label for="workshop">Workshop</label><br />
+              <input
+                type="checkbox"
+                name="event[]"
+                value="seminar"
+                id="seminar"
+              /><label for="seminar">Seminar</label><br />
+              <input
+                type="checkbox"
+                name="event[]"
+                value="competition"
+                id="competition"
+              /><label for="competition">Competition</label><br />
+              <input
+                type="checkbox"
+                name="event[]"
+                value="festival"
+                id="festival"
+              /><label for="festival">Festival</label><br />
+              <input
+                type="checkbox"
+                name="event[]"
+                value="sport"
+                id="sport"
+              /><label for="sport">Sport</label><br />
+              <input
+                type="checkbox"
+                name="event[]"
+                value="course"
+                id="course"
+              /><label for="course">Course</label><br />
+            </div>
+          </fieldset>
+          <button type="submit">Register</button>
+        </form>
+      </div>
+    </main>
+
+    <footer><p>&copy; 2025 St Roselle Academy Event Portal</p></footer>
+
+    <!-- JS for hamburger toggle -->
+    <script>
+      const hamburger = document.getElementById("hamburger");
+      const navLinks = document.getElementById("nav-links");
+
+      hamburger.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+        hamburger.classList.toggle("open");
+      });
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Get the form element using its tag name
+        const regForm = document.querySelector("main form");
+
+        if (regForm) {
+          regForm.addEventListener("submit", function (event) {
+            let isValid = true;
+            let errorMessages = [];
+
+            const addError = (msg) => {
+              errorMessages.push(msg);
+              isValid = false;
+            };
+
+            // --- Check Role Selection (Category) ---
+            // Matches name="category"
+            const roleSelected = regForm.querySelector(
+              'input[name="category"]:checked'
+            );
+            if (!roleSelected) {
+              addError(
+                "Please select your Category (Staff, Student, or Public)."
+              );
+            }
+
+            // --- Check for Required Text/Number Fields ---
+            // Note: You must ensure 'organization' is added to your HTML form
+            const requiredFields = [
+              "name",
+              "phone",
+              "organization",
+              "password",
+            ];
+            requiredFields.forEach((fieldName) => {
+              const input = regForm.querySelector(`input[name="${fieldName}"]`);
+              if (input && input.value.trim() === "") {
+                addError(
+                  `The ${fieldName
+                    .replace("organization", "Organization")
+                    .replace("phone", "Phone Number")} field is required.`
+                );
+              }
+            });
+
+            // --- Check Email Format ---
+            const emailInput = regForm.querySelector('input[name="email"]');
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (emailInput && !emailPattern.test(emailInput.value)) {
+              addError(
+                "Please enter a valid email address (e.g., you@example.edu)."
+              );
+            }
+
+            // --- Check Password Minimum Length (e.g., 8 characters) ---
+            const passwordInput = regForm.querySelector(
+              'input[name="password"]'
+            );
+            if (passwordInput && passwordInput.value.length < 8) {
+              addError("Password must be at least 8 characters long.");
+            }
+
+            // --- Check Recommended Events (Must select at least one) ---
+            // Matches name="event[]"
+            const recEvents = regForm.querySelectorAll(
+              'input[name="event[]"]:checked'
+            );
+            if (recEvents.length === 0) {
+              addError(
+                "You must select at least one event category recommendation."
+              );
+            }
+
+            // --- Final Action ---
+            if (!isValid) {
+              event.preventDefault(); // Stop form submission
+              // Display all accumulated errors to the user
+              alert(
+                "Registration Errors Found:\n\n" + errorMessages.join("\n")
+              );
+            }
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

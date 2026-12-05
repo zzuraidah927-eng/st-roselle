@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All Girls Campus Event Management System</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Embedded CSS for h3 -->
+    <style>
+      h3 {
+        background-color: #f3b3e2;
+        color: #000000;
+        text-align: center;
+      }
+      .login-container {
+        max-width: 600px;
+        background-color: white;
+        padding: 25px;
+        margin: 30px auto;
+        border: 2px solid #f65978;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        animation: fadeIn 0.3s;
+      }
+      h2 {
+        background-color: pink;
+        color: white;
+        font-size: 300;
+        font-weight: bold;
+        text-align: center;
+        border-radius: 6px;
+        padding: 10px;
+        margin-bottom: 20px;
+      }
+      fieldset {
+        max-width: 100%;
+        border: 1px solid #f65978;
+        margin-bottom: 15px;
+        padding: 10px 15px;
+        border-radius: 8px;
+      }
+      form p {
+        margin-bottom: 6px;
+        font-weight: bold;
+      }
+      input[type="email"],
+      input[type="password"] {
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        margin-bottom: 15px;
+      }
+      button {
+        width: 100%;
+        color: black;
+        font-weight: bold;
+        font-size: large;
+        border: 2px solid #f65978;
+        background-color: pink;
+        transition: background-color 0.3s ease;
+        padding: 12px 14px;
+        border-radius: 6px;
+      }
+      button:hover {
+        color: white;
+        background-color: #f65978;
+        border: 2px solid pink;
+      }
+      .foot p {
+        background-color: pink;
+        text-align: center;
+        font-size: medium;
+      }
+      .foot a {
+        color: #f65978;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>St. Roselle Academy</h1>
+        <h1>Event Portal</h1>
+        <p>Plan, join, and thrive in a vibrant event community!</p>
+      </div>
+      <div id="Clogo"></div>
+    </header>
+    <div class="divider"></div>
+    <nav class="homePage">
+      <!-- added hamburger icon -->
+      <div class="hamburger" id="hamburger">&#9776;</div>
+
+      <div class="nav-links" id="nav-links">
+        <ul>
+          <li><a href="index.php">Home</a></li>
+          <li><a href="register.html">Register</a></li>
+          <li>
+            <a href="login.html" style="background-color: #f65978; color: #fff"
+              >Login</a
+            >
+          </li>
+          <li><a href="profile.php">Profile</a></li>
+        </ul>
+      </div>
+    </nav>
+    <main>
+      <div class="login-container">
+        <form action="login.php" method="POST">
+          <h2>Login to your account</h2>
+          <fieldset>
+            <p>Email:</p>
+            <input
+              type="email"
+              name="email"
+              placeholder="name@email.com"
+              required
+            />
+            <p>Password:</p>
+            <input type="password" name="password" placeholder="***" required />
+          </fieldset>
+          <div>
+            <button type="login">Login</button>
+          </div>
+        </form>
+      </div>
+    </main>
+    <div class="foot">
+      <fieldset>
+        <p>
+          Don't have an account? Register
+          <a href="register.html" target="_blank">here</a> babes!
+        </p>
+      </fieldset>
+    </div>
+    <footer><p>&copy; 2025 St Roselle Academy Event Portal</p></footer>
+  </body>
+  <!-- added JS for toggling -->
+  <script>
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.getElementById("nav-links");
+
+    hamburger.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+      hamburger.classList.toggle("open");
+    });
+  </script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // Helper function to read URL parameters
+      function getUrlParameter(name) {
+        name = name.replace(/[\[]/, "\\[").replace(/[\]]/, "\\]");
+        var regex = new RegExp("[\\?&]" + name + "=([^&#]*)");
+        var results = regex.exec(location.search);
+        return results === null
+          ? ""
+          : decodeURIComponent(results[1].replace(/\+/g, " "));
+      }
+
+      const errorParam = getUrlParameter("error");
+      const successParam = getUrlParameter("success");
+
+      const loginContainer = document.querySelector(".login-container");
+
+      if (loginContainer) {
+        let message = "";
+        let style = "";
+
+        // --- A. Handle Login Errors (Unsuccessful Login) ---
+        if (
+          errorParam === "invalid_credentials" ||
+          errorParam === "missing_credentials"
+        ) {
+          message = "Login Failed! Invalid email or password.";
+          // Styling for error message
+          style =
+            "color: #721c24; background-color: #f8d7da; border: 1px solid #f5c6cb;";
+        }
+
+        // --- B. Handle Successful Registration (Success Message) ---
+        else if (successParam === "registered") {
+          message = "Registration successful! Please log in.";
+          // Styling for success message
+          style =
+            "color: #155724; background-color: #d4edda; border: 1px solid #c3e6cb;";
+        }
+
+        // Display the message if one exists
+        if (message) {
+          const messageDiv = document.createElement("div");
+          messageDiv.innerHTML = `<p style="${style} text-align: center; font-weight: bold; padding: 10px; border-radius: 5px; margin-bottom: 15px;">${message}</p>`;
+
+          // Insert the message above the login form
+          loginContainer.prepend(messageDiv);
+
+          // Clear the error/success parameter from the URL.
+          // This stops the message from reappearing if the user refreshes the page.
+          history.replaceState(null, null, "login.html");
+        }
+      }
+    });
+  </script>
+</html>
